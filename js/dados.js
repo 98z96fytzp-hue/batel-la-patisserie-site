@@ -5,6 +5,7 @@
 window.BATEL = {
   whatsapp: "554130244915",
   telefone: "(41) 3024-4915",
+  telefoneLigar: "(41) 3095-6821",
   endereco: "Av. Sete de Setembro, 4194, Batel, Curitiba, PR",
   mapa: "https://www.google.com/maps/search/?api=1&query=Batel+La+Patisserie+Av.+Sete+de+Setembro+4194+Curitiba",
   precosProvisorios: true,
@@ -167,6 +168,58 @@ window.BATEL = {
             { nome: "Brownie", preco: null },
           ],
         },
+      ],
+    },
+  ],
+
+  // Cardápio de festa (PDF oficial "Cardápio de Salgadinhos").
+  // cento: preço de 100 unidades; unidade: preço avulso; passo: quanto o "+" soma.
+  festa: [
+    {
+      nome: "Salgadinhos fritos",
+      itens: [
+        { nome: "Salgadinhos fritos", sabores: "Coxinha, risóles, kibe, bolinha de queijo, croquete de vina, risóles de presunto e queijo, risóles de palmito", cento: 150, unidade: 1.65, passo: 25 },
+        { nome: "Mini pastel frito", sabores: "Carne, pizza, queijo, palmito", cento: 175, unidade: 2.2, passo: 25 },
+      ],
+    },
+    {
+      nome: "Assados e folheados",
+      itens: [
+        { nome: "Mini assado tradicional", sabores: "Bauru de frios ou peito de peru, bauru de frango, mini hamburguinho, esfiha de carne ou frango, calzone de calabresa ou ricota, doguinho, mini pãozinho de batata com requeijão", cento: 180, unidade: 2.2, passo: 25 },
+        { nome: "Mini folheado tradicional", sabores: "Calabresa, frango, carne, palmito, frios, peito de peru com abacaxi, alho-poró, azeitona com cheddar", cento: 210, unidade: 2.8, passo: 25 },
+        { nome: "Mini folheado especial", sabores: "Tomate seco com ricota", cento: 220, unidade: 2.9, passo: 25 },
+        { nome: "Mini pastel assado", sabores: "Calabresa, carne, palmito, queijo, frango, peito de peru, queijo e presunto, carne com queijo", cento: 190, unidade: 2.2, passo: 25 },
+        { nome: "Pastel assado integral", sabores: "Brócolis com ricota, ricota com tomate seco, frango, peito de peru com ricota", cento: 200, unidade: 2.3, passo: 25 },
+      ],
+    },
+    {
+      nome: "Salgadinhos especiais",
+      itens: [
+        { nome: "Mini esfiha aberta", sabores: "Carne, frango, queijo", cento: 215, unidade: 2.6, passo: 25 },
+        { nome: "Mini quiche", sabores: "Queijo com bacon, alho-poró, brócolis, peito de peru, tomate seco", cento: 195, unidade: 2.2, passo: 25 },
+        { nome: "Mini empada", sabores: "Frango ou palmito", cento: 195, unidade: 2.2, passo: 25 },
+        { nome: "Mini pizza", sabores: "Frango, calabresa, quatro queijos, bacon, brócolis com queijo, tomate seco, portuguesa", cento: 205, unidade: 2.2, passo: 25 },
+        { nome: "Pão de queijo mineirinho", unidade: 1.75, passo: 25 },
+        { nome: "Mini chipa", unidade: 2.1, passo: 25 },
+      ],
+    },
+    {
+      nome: "Sanduíches",
+      itens: [
+        { nome: "Mini sanduíches", sabores: "Pão de hambúrguer com gergelim e maionese. Peito de peru, salame, presunto, ou tomate seco com rúcula", cento: 420, unidade: 4.5, passo: 25 },
+        { nome: "Sanduíche de metro de presunto", sabores: "Presunto, mussarela, alface e tomate", metro: 125, passo: 1 },
+        { nome: "Sanduíche de metro de peito de peru", sabores: "Peito de peru, queijo branco, alface e tomate", metro: 145, passo: 1 },
+        { nome: "Sanduíche de metro de salpicão", sabores: "Salpicão, queijo prato, alface americana e picles", metro: 160, passo: 1 },
+        { nome: "Sanduíche de metro canadense", sabores: "Lombo canadense, queijo gouda, alface e tomate", metro: 165, passo: 1 },
+        { nome: "Sanduíche de metro italiano", sabores: "Salame, tomate seco, rúcula e mussarela", metro: 170, passo: 1 },
+        { nome: "Sanduíche de metro de presunto parma", sabores: "Presunto parma, provolone, tomate e alface americana", metro: 220, passo: 1 },
+      ],
+      nota: "Sanduíches de metro: baguete francesa tradicional, francesa com gergelim ou integral. Dá para trocar a maionese por molho especial.",
+    },
+    {
+      nome: "Tábua de frios",
+      itens: [
+        { nome: "Tábua de frios (1 kg, 30 cm)", sabores: "Seleção de queijos, embutidos, pães, azeitonas e frutas. Consulte os queijos disponíveis.", peca: 235, passo: 1 },
       ],
     },
   ],

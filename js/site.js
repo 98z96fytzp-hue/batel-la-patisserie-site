@@ -169,6 +169,7 @@
     });
     const n = contagem();
     flutuante.hidden = n === 0;
+    mostrarIrEncomenda();
     const semTotal = total() === 0;
     $("[data-pedido-resumo]").textContent = `${n} ${n === 1 ? "item" : "itens"}${semTotal ? "" : ", " + real.format(total())}`;
     if (adicionou && n) { flutuante.classList.remove("pulou"); void flutuante.offsetWidth; flutuante.classList.add("pulou"); }
@@ -250,27 +251,143 @@
     });
   }
 
-  /* ---------- Encomendas ---------- */
+  /* ---------- Encomendas de festa ---------- */
+  const festaPorId = new Map();
+  B.festa.forEach((g) => g.itens.forEach((it) => { it.id = slug("festa-" + it.nome); festaPorId.set(it.id, it); }));
+  const CHAVE_FESTA = "batel-encomenda";
+  let encomenda = {};
+  try { encomenda = JSON.parse(localStorage.getItem(CHAVE_FESTA)) || {}; } catch { encomenda = {}; }
+  Object.keys(encomenda).forEach((id) => { if (!festaPorId.has(id) || !(encomenda[id] > 0)) delete encomenda[id]; });
+  const salvarFesta = () => { try { localStorage.setItem(CHAVE_FESTA, JSON.stringify(encomenda)); } catch {} };
+
+  const unidadeDe = (it) => (it.metro ? "m" : "un.");
+  const qtdTexto = (it, q) => (it.metro ? `${q} m` : `${q}`);
+  function valorFesta(it, q) {
+    if (it.metro) return q * it.metro;
+    if (it.peca) return q * it.peca;
+    if (it.cento && q >= 100) return Math.floor(q / 100) * it.cento + (q % 100) * it.unidade;
+    return q * it.unidade;
+  }
+  function precoFesta(it) {
+    if (it.metro) return `${real.format(it.metro)} o metro`;
+    if (it.peca) return real.format(it.peca);
+    if (it.cento) return `${real.format(it.cento)} o cento, ${real.format(it.unidade)} a unidade`;
+    return `${real.format(it.unidade)} a unidade`;
+  }
+  const linhasFesta = () => Object.entries(encomenda).map(([id, q]) => ({ it: festaPorId.get(id), q }));
+  const totalFesta = () => linhasFesta().reduce((t, l) => t + valorFesta(l.it, l.q), 0);
+
+  function controleFesta(it) {
+    const q = encomenda[it.id] || 0;
+    if (!q) {
+      return `<button class="icone adicionar" type="button" data-fmais="${it.id}" aria-label="Adicionar ${it.nome} à encomenda"><svg aria-hidden="true"><use href="#i-mais"/></svg></button>`;
+    }
+    return `<span class="quantidade">
+      <button class="icone" type="button" data-fmenos="${it.id}" aria-label="Menos ${it.nome}"><svg aria-hidden="true"><use href="#i-menos"/></svg></button>
+      <input class="qtd-campo" type="number" inputmode="numeric" min="0" step="1" value="${q}" data-fqtd="${it.id}" aria-label="Quantidade de ${it.nome}, em ${it.metro ? "metros" : "unidades"}">
+      <span class="qtd-unidade" aria-hidden="true">${unidadeDe(it)}</span>
+      <button class="icone" type="button" data-fmais="${it.id}" aria-label="Mais ${it.nome}"><svg aria-hidden="true"><use href="#i-mais"/></svg></button>
+    </span>`;
+  }
+
+  const irEncomenda = $("[data-ir-encomenda]");
+  let resumoVisivel = false;
+
+  function atualizarFesta(foco) {
+    $$("[data-fcontrole]").forEach((el) => { el.innerHTML = controleFesta(festaPorId.get(el.dataset.fcontrole)); });
+    const ls = linhasFesta();
+    $("[data-encomenda-itens]").innerHTML = ls.map(({ it, q }) => `
+      <li><div><span class="item-nome">${it.nome}</span><br><span class="item-preco">${qtdTexto(it, q)}${it.metro ? "" : " un."}</span></div><span class="item-preco">${real.format(valorFesta(it, q))}</span></li>`).join("");
+    $("[data-encomenda-vazia]").hidden = ls.length > 0;
+    $("[data-encomenda-total-linha]").hidden = ls.length === 0;
+    $("[data-encomenda-total]").textContent = real.format(totalFesta());
+    $("[data-encomenda-resumo]").textContent = real.format(totalFesta());
+    mostrarIrEncomenda();
+    if (foco) {
+      const [tipo, id] = foco;
+      const ctrl = $(`[data-fcontrole="${id}"]`);
+      const alvo = ctrl && ($(`[data-${tipo}="${id}"]`, ctrl) || $("button", ctrl));
+      if (alvo) alvo.focus();
+    }
+  }
+  function mostrarIrEncomenda() {
+    irEncomenda.hidden = linhasFesta().length === 0 || resumoVisivel;
+    irEncomenda.classList.toggle("empilhado", !flutuante.hidden);
+  }
+  function mudarFesta(id, q) {
+    q = Math.max(0, Math.floor(q) || 0);
+    if (q) encomenda[id] = q; else delete encomenda[id];
+    salvarFesta();
+  }
+
   function montarEncomendas() {
+    $("[data-festa]").innerHTML = B.festa.map((g) => `
+      <div class="grupo">
+        <h3>${g.nome}</h3>
+        <ul class="itens">
+          ${g.itens.map((it) => `
+            <li class="item item-festa">
+              <div>
+                <span class="item-nome">${it.nome}</span>
+                ${it.sabores ? `<span class="item-desc">${it.sabores}</span>` : ""}
+                <span class="item-preco-festa">${precoFesta(it)}</span>
+              </div>
+              <div data-fcontrole="${it.id}"></div>
+            </li>`).join("")}
+        </ul>
+        ${g.nota ? `<p class="grupo-nota">${g.nota}</p>` : ""}
+      </div>`).join("");
+
+    const festa = $("[data-festa]");
+    festa.addEventListener("click", (e) => {
+      const mais = e.target.closest("[data-fmais]");
+      const menos = e.target.closest("[data-fmenos]");
+      if (!mais && !menos) return;
+      const id = mais ? mais.dataset.fmais : menos.dataset.fmenos;
+      const it = festaPorId.get(id);
+      const atual = encomenda[id] || 0;
+      // ao diminuir, volta para o múltiplo de passo anterior
+      const novo = mais ? Math.floor(atual / it.passo) * it.passo + it.passo : Math.ceil(atual / it.passo) * it.passo - it.passo;
+      mudarFesta(id, novo);
+      atualizarFesta([mais ? "fmais" : "fmenos", id]);
+    });
+    festa.addEventListener("change", (e) => {
+      const campo = e.target.closest("[data-fqtd]");
+      if (!campo) return;
+      mudarFesta(campo.dataset.fqtd, +campo.value);
+      atualizarFesta(["fqtd", campo.dataset.fqtd]);
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([en]) => { resumoVisivel = en.isIntersecting; mostrarIrEncomenda(); }, { threshold: 0.15 }).observe($("#sua-encomenda"));
+    }
+
     const f = $("[data-form-encomenda]");
     f.data.min = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
     f.addEventListener("submit", (e) => {
       e.preventDefault();
-      const semQtd = !f.quantidade.value.trim();
-      const semData = !f.data.value;
-      erroCampo(f.quantidade, $("#en-quantidade-erro"), semQtd);
-      erroCampo(f.data, $("#en-data-erro"), semData);
-      if (semQtd) { f.quantidade.focus(); return; }
-      if (semData) { f.data.focus(); return; }
+      const ls = linhasFesta();
+      const obs = f.obs.value.trim();
+      const nome = f.nome.value.trim();
+      const vazia = ls.length === 0 && !obs;
+      $("#en-vazia-erro").hidden = !vazia;
+      erroCampo(f.data, $("#en-data-erro"), !f.data.value);
+      erroCampo(f.nome, $("#en-nome-erro"), !nome);
+      if (vazia) { f.obs.focus(); return; }
+      if (!f.data.value) { f.data.focus(); return; }
+      if (!nome) { f.nome.focus(); return; }
       const data = f.data.value.split("-").reverse().join("/");
       const msg = [
         "Olá! Quero fazer uma encomenda:",
-        `${f.tipo.value}, ${f.quantidade.value.trim()}`,
+        ...ls.map(({ it, q }) => `${it.metro ? `${q} m de` : `${q}`} ${it.nome} (${real.format(valorFesta(it, q))})`),
+        ls.length ? `Valor estimado: ${real.format(totalFesta())}` : "",
         `Retirada dia ${data}${f.hora.value ? `, às ${hora(f.hora.value)}` : ""}`,
-        f.obs.value.trim() ? `Observações: ${f.obs.value.trim()}` : "",
+        `Nome: ${nome}`,
+        obs ? `Observações: ${obs}` : "",
       ].filter(Boolean).join("\n");
       window.open(whatsUrl(msg), "_blank", "noopener");
     });
+    atualizarFesta();
   }
 
   /* ---------- Links simples de WhatsApp ---------- */

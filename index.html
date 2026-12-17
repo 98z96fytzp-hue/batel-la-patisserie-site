@@ -146,47 +146,42 @@
   </section>
 
   <section class="secao" id="encomendas" aria-labelledby="titulo-encomendas">
-    <div class="dentro encomendas">
-      <div class="encomendas-texto">
-        <h2 id="titulo-encomendas">Encomendas</h2>
-        <p>Bolos, tortas, doces e salgados para aniversários, reuniões e datas especiais. Conte o que você precisa e respondemos pelo WhatsApp com sabores, valores e prazo.</p>
-        <figure class="foto foto-encomenda" role="img" aria-label="Foto provisória: torta decorada">
-          <span class="foto-etiqueta">Foto provisória: torta decorada</span>
-        </figure>
+    <div class="dentro">
+      <div class="secao-cabeca">
+        <h2 id="titulo-encomendas">Salgadinhos e encomendas para festas</h2>
+        <p>Escolha as quantidades e veja o valor na hora. A encomenda vai pelo WhatsApp, e confirmamos sabores e prazo.</p>
       </div>
-      <form class="cartao formulario" data-form-encomenda novalidate>
-        <div class="campo">
-          <label for="en-tipo">O que você quer encomendar</label>
-          <select id="en-tipo" name="tipo">
-            <option>Bolo</option>
-            <option>Torta</option>
-            <option>Doces</option>
-            <option>Salgados para festa</option>
-            <option>Outro</option>
-          </select>
-        </div>
-        <div class="campo">
-          <label for="en-quantidade">Para quantas pessoas, ou quantas unidades</label>
-          <input id="en-quantidade" name="quantidade" type="text" placeholder="Ex.: 20 pessoas, ou 100 salgados" aria-describedby="en-quantidade-erro">
-          <p class="erro" id="en-quantidade-erro" hidden>Diga para quantas pessoas, ou quantas unidades.</p>
-        </div>
-        <div class="campos-linha">
-          <div class="campo">
-            <label for="en-data">Data de retirada</label>
-            <input id="en-data" name="data" type="date" aria-describedby="en-data-erro">
-            <p class="erro" id="en-data-erro" hidden>Escolha a data de retirada.</p>
+      <div class="encomendas">
+        <div class="festa" data-festa></div>
+        <form class="cartao formulario resumo-encomenda" id="sua-encomenda" data-form-encomenda novalidate aria-labelledby="titulo-sua-encomenda">
+          <h3 id="titulo-sua-encomenda">Sua encomenda</h3>
+          <ul class="pedido-itens" data-encomenda-itens></ul>
+          <p class="pedido-vazio" data-encomenda-vazia>Use o + ao lado dos itens para montar a encomenda.</p>
+          <div class="pedido-total" data-encomenda-total-linha hidden><span>Valor estimado</span><strong data-encomenda-total></strong></div>
+          <div class="campos-linha">
+            <div class="campo">
+              <label for="en-data">Data de retirada</label>
+              <input id="en-data" name="data" type="date" aria-describedby="en-data-erro">
+              <p class="erro" id="en-data-erro" hidden>Escolha a data de retirada.</p>
+            </div>
+            <div class="campo">
+              <label for="en-hora">Horário</label>
+              <input id="en-hora" name="hora" type="time" value="10:00">
+            </div>
           </div>
           <div class="campo">
-            <label for="en-hora">Horário</label>
-            <input id="en-hora" name="hora" type="time" value="10:00">
+            <label for="en-nome">Seu nome</label>
+            <input id="en-nome" name="nome" type="text" autocomplete="name" aria-describedby="en-nome-erro">
+            <p class="erro" id="en-nome-erro" hidden>Diga seu nome, para registrarmos a encomenda.</p>
           </div>
-        </div>
-        <div class="campo">
-          <label for="en-obs">Sabor, tema ou observações <span class="opcional">(opcional)</span></label>
-          <textarea id="en-obs" name="obs" rows="3" placeholder="Ex.: chocolate com morango, sem nozes"></textarea>
-        </div>
-        <button class="botao botao-vermelho botao-largo" type="submit"><svg aria-hidden="true"><use href="#i-whats"/></svg>Enviar encomenda no WhatsApp</button>
-      </form>
+          <div class="campo">
+            <label for="en-obs">Sabores, bolo, torta ou outros pedidos <span class="opcional">(opcional)</span></label>
+            <textarea id="en-obs" name="obs" rows="3" placeholder="Ex.: coxinha e kibe; sanduíche de metro na baguete integral"></textarea>
+          </div>
+          <p class="erro" id="en-vazia-erro" hidden>Escolha pelo menos um item, ou descreva o pedido nas observações.</p>
+          <button class="botao botao-vermelho botao-largo" type="submit"><svg aria-hidden="true"><use href="#i-whats"/></svg>Enviar encomenda no WhatsApp</button>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -203,7 +198,7 @@
         </address>
         <div class="botoes">
           <a class="botao botao-vermelho" href="https://www.google.com/maps/search/?api=1&amp;query=Batel+La+Patisserie+Av.+Sete+de+Setembro+4194+Curitiba" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Abrir no mapa</a>
-          <a class="botao botao-contorno-escuro" href="tel:+554130244915">Ligar (41) 3024-4915</a>
+          <a class="botao botao-contorno-escuro" href="tel:+554130956821">Ligar (41) 3095-6821</a>
         </div>
         <h3>Horários</h3>
         <table class="horarios" data-horarios>
@@ -229,6 +224,7 @@
     </div>
     <div>
       <p><a href="https://wa.me/554130244915">WhatsApp (41) 3024-4915</a></p>
+      <p><a href="tel:+554130956821">Telefone (41) 3095-6821</a></p>
       <p class="giz-rodape" aria-hidden="true">pain, éclair, brownie, petit gâteau</p>
     </div>
   </div>
@@ -238,6 +234,12 @@
   <a class="botao botao-vermelho" href="https://wa.me/554130244915" data-whats-simples><svg aria-hidden="true"><use href="#i-whats"/></svg>WhatsApp</a>
   <a class="botao botao-contorno-escuro" href="#visite"><svg aria-hidden="true"><use href="#i-pin"/></svg>Como chegar</a>
 </div>
+
+<a class="pedido-flutuante encomenda-flutuante" href="#sua-encomenda" data-ir-encomenda hidden>
+  <svg aria-hidden="true"><use href="#i-sacola"/></svg>
+  <span>Ver encomenda</span>
+  <span class="pedido-resumo" data-encomenda-resumo></span>
+</a>
 
 <button class="pedido-flutuante" type="button" data-abrir-pedido hidden>
   <svg aria-hidden="true"><use href="#i-sacola"/></svg>
