@@ -310,7 +310,9 @@
       if (alvo) alvo.focus();
     }
   }
+  // os botões flutuantes somem enquanto o resumo da encomenda está na tela, para não cobri-lo
   function mostrarIrEncomenda() {
+    flutuante.hidden = contagem() === 0 || resumoVisivel;
     irEncomenda.hidden = linhasFesta().length === 0 || resumoVisivel;
     irEncomenda.classList.toggle("empilhado", !flutuante.hidden);
   }
@@ -359,7 +361,7 @@
     });
 
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(([en]) => { resumoVisivel = en.isIntersecting; mostrarIrEncomenda(); }, { threshold: 0.15 }).observe($("#sua-encomenda"));
+      new IntersectionObserver(([en]) => { resumoVisivel = en.isIntersecting; mostrarIrEncomenda(); }, { threshold: 0 }).observe($("#sua-encomenda"));
     }
 
     const f = $("[data-form-encomenda]");

@@ -159,7 +159,7 @@ textarea { min-height: 5.5rem; resize: vertical; }
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--fornada); outline-offset: 1px; border-color: var(--cafe-suave); }
 [aria-invalid="true"] { border-color: var(--vermelho); }
 .erro { color: var(--vermelho); font-size: .93rem; margin: 0; font-weight: 600; }
-.campos-linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; }
+.campos-linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; align-items: start; }
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 legend { margin-bottom: .5rem; padding: 0; }
 

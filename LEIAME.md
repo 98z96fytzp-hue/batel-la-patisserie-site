@@ -35,7 +35,7 @@ Depois apague a etiqueta "Foto provisória" e os atributos `role` e `aria-label`
 - Preços do almoço e da vitrine de doces.
 - Fotos reais.
 - Instagram e informação sobre entrega.
-- Prazo de antecedência das encomendas.
+- Prazo de antecedência das encomendas e pedido mínimo, se houver.
 
 ## Publicar
 
