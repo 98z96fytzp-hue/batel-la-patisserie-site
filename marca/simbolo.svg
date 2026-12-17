@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 28 560 507" role="img" aria-label="Batel La Patisserie">
+
+  <circle cx="268" cy="212" r="60" fill="#E8BE3C"/>
+  <circle cx="412" cy="146" r="88" fill="#E0902F"/>
+  <path d="M90 265 H275 A50 50 0 0 1 325 315 V505 H255 A165 165 0 0 1 90 340 Z" fill="#E0902F"/>
+  <path d="M588 262 V372 A120 120 0 0 1 468 492 H358 V392 A130 130 0 0 1 488 262 Z" fill="none" stroke="#B02A26" stroke-width="25"/>
+</svg>
